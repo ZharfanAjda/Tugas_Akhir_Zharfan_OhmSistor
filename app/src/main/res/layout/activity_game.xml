@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212"
+    android:paddingTop="25dp">
+
+    <!-- Status bar: Level | Score | Streak | Timer -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1E1E1E"
+        android:padding="12dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView android:id="@+id/txtLevel"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Level 1"
+            android:textColor="#BB86FC" android:textSize="15sp" android:textStyle="bold" />
+
+        <TextView android:id="@+id/txtScore"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="🏆 0"
+            android:textColor="#FFD700" android:textSize="16sp"
+            android:textStyle="bold" android:gravity="center" />
+
+        <TextView android:id="@+id/txtStreak"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text=""
+            android:textColor="#FF6D00" android:textSize="15sp"
+            android:textStyle="bold" android:gravity="center" />
+
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="horizontal"
+            android:gravity="end|center_vertical">
+            <TextView android:text="⏱ "
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFF" android:textSize="14sp"/>
+            <TextView android:id="@+id/txtTimer"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="30" android:textColor="#FFFFFF"
+                android:textSize="18sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Progress timer -->
+    <ProgressBar
+        android:id="@+id/progressTimer"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="30"
+        android:progress="30"
+        android:progressTint="#4CAF50"
+        android:progressBackgroundTint="#333333" />
+
+    <!-- ScrollView membungkus konten utama -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Card soal -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardQuestion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                app:cardCornerRadius="20dp"
+                app:cardBackgroundColor="#1E1E2E"
+                app:cardElevation="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🏭  PESANAN PELANGGAN"
+                        android:textColor="#BB86FC"
+                        android:textSize="13sp"
+                        android:letterSpacing="0.1"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:id="@+id/txtRequest"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="470 Ω"
+                        android:textColor="#FFFFFF"
+                        android:textSize="42sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:id="@+id/txtHint"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="💡 Pilih 3 gelang warna yang tepat"
+                        android:textColor="#888888"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Visualisasi resistor dengan preview band warna -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="#1E1E2E"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Preview Resistor"
+                        android:textColor="#888888"
+                        android:textSize="12sp"
+                        android:layout_marginBottom="10dp" />
+
+                    <!-- Body resistor visual -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <!-- Kaki kiri -->
+                        <View android:layout_width="40dp" android:layout_height="3dp"
+                            android:background="#AAAAAA" />
+
+                        <!-- Body -->
+                        <LinearLayout
+                            android:layout_width="0dp" android:layout_height="50dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:background="@drawable/resistor_body_bg">
+
+                            <!-- Band 1 -->
+                            <View android:layout_width="0dp" android:layout_height="match_parent"
+                                android:layout_weight="1" />
+                            <View android:id="@+id/band1Preview"
+                                android:layout_width="14dp" android:layout_height="match_parent"
+                                android:background="#333333" />
+
+                            <!-- Band 2 -->
+                            <View android:layout_width="0dp" android:layout_height="match_parent"
+                                android:layout_weight="1" />
+                            <View android:id="@+id/band2Preview"
+                                android:layout_width="14dp" android:layout_height="match_parent"
+                                android:background="#333333" />
+
+                            <!-- Band 3 (multiplier) -->
+                            <View android:layout_width="0dp" android:layout_height="match_parent"
+                                android:layout_weight="1" />
+                            <View android:id="@+id/band3Preview"
+                                android:layout_width="14dp" android:layout_height="match_parent"
+                                android:background="#333333" />
+
+                            <View android:layout_width="0dp" android:layout_height="match_parent"
+                                android:layout_weight="1" />
+                        </LinearLayout>
+
+                        <!-- Kaki kanan -->
+                        <View android:layout_width="40dp" android:layout_height="3dp"
+                            android:background="#AAAAAA" />
+                    </LinearLayout>
+
+                    <!-- Label band -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="6dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Digit 1"
+                            android:textColor="#888" android:textSize="11sp" android:gravity="center" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Digit 2"
+                            android:textColor="#888" android:textSize="11sp" android:gravity="center" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Pengali"
+                            android:textColor="#888" android:textSize="11sp" android:gravity="center" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Spinner pilihan warna -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Gelang 1 (Digit Puluhan)"
+                    android:textColor="#CCCCCC" android:textSize="13sp" android:layout_marginBottom="4dp" />
+                <Spinner android:id="@+id/spinnerBand1"
+                    android:layout_width="match_parent" android:layout_height="50dp"
+                    android:background="@drawable/spinner_bg"
+                    android:layout_marginBottom="10dp" android:paddingHorizontal="8dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Gelang 2 (Digit Satuan)"
+                    android:textColor="#CCCCCC" android:textSize="13sp" android:layout_marginBottom="4dp" />
+                <Spinner android:id="@+id/spinnerBand2"
+                    android:layout_width="match_parent" android:layout_height="50dp"
+                    android:background="@drawable/spinner_bg"
+                    android:layout_marginBottom="10dp" android:paddingHorizontal="8dp" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Gelang 3 (Pengali × 10ⁿ)"
+                    android:textColor="#CCCCCC" android:textSize="13sp" android:layout_marginBottom="4dp" />
+                <Spinner android:id="@+id/spinnerMultiplier"
+                    android:layout_width="match_parent" android:layout_height="50dp"
+                    android:background="@drawable/spinner_bg"
+                    android:paddingHorizontal="8dp" />
+            </LinearLayout>
+
+            <!-- Tombol Cek -->
+            <Button android:id="@+id/btnCheck"
+                android:layout_width="match_parent" android:layout_height="54dp"
+                android:layout_marginHorizontal="16dp"
+                android:text="✅  CEK JAWABAN"
+                android:textSize="16sp" android:textStyle="bold" android:textColor="#FFFFFF"
+                android:backgroundTint="#6200EE"
+                android:layout_marginBottom="8dp" />
+
+            <Button android:id="@+id/btnNext"
+                android:layout_width="match_parent" android:layout_height="54dp"
+                android:layout_marginHorizontal="16dp"
+                android:text="▶  SOAL BERIKUTNYA"
+                android:textSize="16sp" android:textStyle="bold" android:textColor="#FFFFFF"
+                android:backgroundTint="#018786"
+                android:visibility="gone"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Tombol Tabel Warna -->
+            <Button android:id="@+id/btnTutor"
+                android:layout_width="match_parent" android:layout_height="44dp"
+                android:layout_marginHorizontal="16dp"
+                android:text="📖  TABEL WARNA"
+                android:textSize="14sp" android:textStyle="bold" android:textColor="#CCCCCC"
+                android:backgroundTint="#2A2A3E"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Card hasil -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp">
+                <TextView
+                    android:id="@+id/txtResult"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:padding="16dp"
+                    android:text=""
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:lineSpacingMultiplier="1.4" />
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>
